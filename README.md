@@ -87,3 +87,72 @@ npm run build
 
 支持所有现代浏览器（Chrome、Firefox、Safari、Edge 等）。
 
+## 📦 在线部署
+
+### 🌍 部署平台
+
+#### Vercel（海外访问）
+- 在线访问：https://image-converter-pro-orpin.vercel.app/
+- ⚠️ **注意**：Vercel 在中国大陆访问可能受限
+
+#### 🇨🇳 国内部署方案
+如果 Vercel 无法访问，请查看 **[国内部署指南.md](./国内部署指南.md)**，提供以下方案：
+
+| 平台 | 国内访问 | 难度 | 推荐指数 |
+|------|---------|------|---------|
+| **Cloudflare Pages** | ⭐⭐⭐⭐ | 简单 | ⭐⭐⭐⭐⭐ |
+| **Gitee Pages** | ⭐⭐⭐⭐⭐ | 中等 | ⭐⭐⭐⭐⭐ |
+| **Netlify** | ⭐⭐⭐ | 简单 | ⭐⭐⭐⭐ |
+| **GitHub Pages** | ⭐⭐⭐ | 中等 | ⭐⭐⭐ |
+| **腾讯云 CloudBase** | ⭐⭐⭐⭐⭐ | 较难 | ⭐⭐⭐⭐ |
+
+### 🚀 快速部署
+
+#### Cloudflare Pages（推荐）
+```bash
+# 1. 推送代码到 GitHub
+git push origin main
+
+# 2. 访问 https://pages.cloudflare.com/
+# 3. 连接 GitHub 仓库并部署
+```
+
+#### Gitee Pages（国内最快）
+```bash
+# Windows 用户
+deploy-to-gitee.bat
+
+# Mac/Linux 用户
+bash deploy-to-gitee.sh
+```
+
+#### 使用 GitHub Actions 自动部署
+本项目已配置好以下自动部署流程：
+- `.github/workflows/deploy-cloudflare.yml` - Cloudflare Pages
+- `.github/workflows/deploy-github-pages.yml` - GitHub Pages
+
+只需推送代码到 main 分支即可自动部署！
+
+详细步骤请查看：
+- **国内部署**：[国内部署指南.md](./国内部署指南.md)
+- **Vercel 部署**：[部署说明.md](./部署说明.md)
+
+## 📁 项目结构
+
+```
+image-converter-pro/
+├── src/
+│   ├── App.vue           # 主应用组件
+│   ├── main.js           # 应用入口
+│   └── style.css         # 全局样式
+├── .github/
+│   └── workflows/        # GitHub Actions 自动部署
+├── index.html            # HTML 模板
+├── package.json          # 项目配置
+├── vite.config.js        # Vite 配置
+├── vercel.json           # Vercel 配置
+├── netlify.toml          # Netlify 配置
+├── 国内部署指南.md       # 国内部署详细说明
+└── 部署说明.md           # Vercel 部署说明
+```
+
