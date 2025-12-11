@@ -93,53 +93,99 @@ npm run build
 
 ## 📦 在线部署
 
-### 🌍 部署平台
+### 方案一：Cloudflare Pages（强烈推荐）
 
-#### Vercel（海外访问）
-- 在线访问：https://image-converter-pro-orpin.vercel.app/
-- ⚠️ **注意**：Vercel 在中国大陆访问可能受限
+#### 优势
 
-#### 🇨🇳 国内部署方案
-如果 Vercel 无法访问，请查看 **[国内部署指南.md](./国内部署指南.md)**，提供以下方案：
+- ✅ **国内访问相对稳定**
+- ✅ 完全免费，无限带宽
+- ✅ 全球 CDN，速度快
+- ✅ 自动 HTTPS
+- ✅ 支持自定义域名
+- ✅ Git 推送自动部署
 
-| 平台 | 国内访问 | 难度 | 推荐指数 |
-|------|---------|------|---------|
-| **Cloudflare Pages** | ⭐⭐⭐⭐ | 简单 | ⭐⭐⭐⭐⭐ |
-| **Gitee Pages** | ⭐⭐⭐⭐⭐ | 中等 | ⭐⭐⭐⭐⭐ |
-| **Netlify** | ⭐⭐⭐ | 简单 | ⭐⭐⭐⭐ |
-| **GitHub Pages** | ⭐⭐⭐ | 中等 | ⭐⭐⭐ |
-| **腾讯云 CloudBase** | ⭐⭐⭐⭐⭐ | 较难 | ⭐⭐⭐⭐ |
+#### 部署步骤
 
-### 🚀 快速部署
+##### 方法 A：通过 Git 仓库部署（推荐）
 
-#### Cloudflare Pages（推荐）
+1. **推送代码到 GitHub**（如果还没有）
+
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git remote add origin <你的GitHub仓库地址>
+   git branch -M main
+   git push -u origin main
+   ```
+
+2. **访问 Cloudflare Pages**
+
+   - 打开 https://pages.cloudflare.com/
+   - 使用 GitHub 账号登录
+   - 点击 "Create a project"
+
+3. **连接 Git 仓库**
+
+   - 选择你的 GitHub 仓库 `image-converter-pro`
+   - 点击 "Begin setup"
+
+4. **配置构建设置**
+
+   - **Framework preset**: `None` 或 `Vite`
+   - **Build command**: `npm run build`
+   - **Build output directory**: `dist`
+   - **Node version**: `18` (在环境变量中设置)
+
+5. **开始部署**
+
+   - 点击 "Save and Deploy"
+   - 等待 1-2 分钟完成部署
+   - 获得一个 `.pages.dev` 域名
+
+##### 方法 B：使用 Wrangler CLI
+
 ```bash
-# 1. 推送代码到 GitHub
-git push origin main
+# 1. 安装 Cloudflare CLI
+npm install -g wrangler
 
-# 2. 访问 https://pages.cloudflare.com/
-# 3. 连接 GitHub 仓库并部署
+# 2. 登录
+wrangler login
+
+# 3. 构建项目
+npm run build
+
+# 4. 部署
+wrangler pages deploy dist --project-name=image-converter-pro
 ```
 
-#### Gitee Pages（国内最快）
-```bash
-# Windows 用户
-deploy-to-gitee.bat
+---
 
-# Mac/Linux 用户
-bash deploy-to-gitee.sh
-```
+### 方案二：Netlify
 
-#### 使用 GitHub Actions 自动部署
-本项目已配置好以下自动部署流程：
-- `.github/workflows/deploy-cloudflare.yml` - Cloudflare Pages
-- `.github/workflows/deploy-github-pages.yml` - GitHub Pages
+#### 优势
 
-只需推送代码到 main 分支即可自动部署！
+- ✅ 比 Vercel 在国内访问好一些
+- ✅ 免费额度：100GB/月带宽
+- ✅ 自动部署和 HTTPS
 
-详细步骤请查看：
-- **国内部署**：[国内部署指南.md](./国内部署指南.md)
-- **Vercel 部署**：[部署说明.md](./部署说明.md)
+#### 部署步骤
+
+1. **访问 Netlify**
+   - 打开 https://www.netlify.com/
+   - 使用 GitHub 登录
+
+2. **导入项目**
+   - 点击 "Add new site" → "Import an existing project"
+   - 选择你的 GitHub 仓库
+
+3. **配置构建**
+   - **Build command**: `npm run build`
+   - **Publish directory**: `dist`
+   - 点击 "Deploy site"
+
+4. **完成**
+   - 获得一个 `.netlify.app` 域名
 
 ## 📁 项目结构
 
